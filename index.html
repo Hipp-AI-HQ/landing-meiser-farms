@@ -3,23 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meiser Farms | Unforgettable Moments Await</title>
-    <meta name="description" content="Experience 110 acres of Kentucky countryside at Meiser Farms. A rustic cabin retreat in Owenton, KY perfect for families and groups.">
+    <title>Meiser Farms | 110-Acre Kentucky Cabin Retreat</title>
+    <meta name="description" content="Experience 110 acres of Kentucky countryside at Meiser Farms. A rustic cabin retreat in Owenton, KY perfect for families, groups, and pets.">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        forest: { 50: '#f4f7f4', 100: '#e0e8df', 200: '#c3d2c1', 300: '#9ab597', 400: '#6f9469', 500: '#4f7849', 600: '#3d5f39', 700: '#324d2f', 800: '#2a3e28', 900: '#1e2d1d' },
-                        cabin: { 50: '#fdf8f0', 100: '#f8ead4', 200: '#f0d3a8', 300: '#e6b572', 400: '#db9640', 500: '#c8792b', 600: '#a85e22', 700: '#89461e', 800: '#71391f', 900: '#5e301c' },
-                        cream: '#faf6ef',
+                        sage: { 50: '#f6f7f4', 100: '#e8eae2', 200: '#d2d6c7', 300: '#b3baa3', 400: '#919c7e', 500: '#748163', 600: '#5c674e', 700: '#48503e', 800: '#3b4134', 900: '#33382e', 950: '#1a1d17' },
+                        warm: { 50: '#fdfaf5', 100: '#faf3e6', 200: '#f3e4c8', 300: '#ead0a2', 400: '#deb576', 500: '#d49d55', 600: '#c08345', 700: '#a0673a', 800: '#825334', 900: '#6b452d' },
+                        stone: { 50: '#f9f8f6', 100: '#f1efeb', 200: '#e2ded6', 300: '#cec7ba', 400: '#b5ab9a', 500: '#a19583', 600: '#948672', 700: '#7b7060', 800: '#665d51', 900: '#544d44' },
                     },
                     fontFamily: {
-                        display: ['Playfair Display', 'serif'],
-                        body: ['Inter', 'sans-serif'],
+                        display: ['Cormorant Garamond', 'serif'],
+                        body: ['DM Sans', 'sans-serif'],
                     }
                 }
             }
@@ -27,203 +27,357 @@
     </script>
     <style>
         html { scroll-behavior: smooth; }
-        .hero-bg {
-            background: linear-gradient(135deg, rgba(30,45,29,0.7) 0%, rgba(50,77,47,0.5) 50%, rgba(30,45,29,0.6) 100%),
-                        url('https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=1920&q=80') center/cover no-repeat;
+        * { -webkit-font-smoothing: antialiased; }
+
+        /* Hero parallax */
+        .hero-section {
+            background-image: url('https://images.squarespace-cdn.com/content/v1/65287bbe89a423083bec538c/1697475839345-S1FQYW7TZAGN69MD1MTG/image-asset.jpeg');
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
         }
-        .feature-card:hover { transform: translateY(-4px); }
-        .fade-in { opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
-        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        @media (max-width: 768px) { .hero-section { background-attachment: scroll; } }
+
+        /* Reveal animations */
+        .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        /* Image hover zoom */
+        .img-zoom { overflow: hidden; }
+        .img-zoom img { transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+        .img-zoom:hover img { transform: scale(1.05); }
+
+        /* Horizontal line animation */
+        .line-grow { width: 0; transition: width 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        .line-grow.visible { width: 80px; }
+
+        /* Gallery lightbox */
+        .lightbox { display: none; position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.92); backdrop-filter: blur(8px); align-items: center; justify-content: center; }
+        .lightbox.active { display: flex; }
+        .lightbox img { max-width: 90vw; max-height: 85vh; object-fit: contain; border-radius: 8px; }
+
+        /* Sticky CTA */
+        .sticky-cta { transform: translateY(100%); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .sticky-cta.show { transform: translateY(0); }
+
+        /* Nav blur */
+        .nav-scrolled { background: rgba(249, 248, 246, 0.92) !important; backdrop-filter: blur(20px) !important; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
     </style>
 </head>
-<body class="bg-cream font-body text-forest-900">
+<body class="bg-stone-50 font-body text-sage-950 overflow-x-hidden">
 
     <!-- Navigation -->
-    <nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-forest-100 transition-all duration-300" id="navbar">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 md:h-20">
-                <a href="index.html" class="font-display text-xl md:text-2xl font-bold text-forest-700">Meiser Farms</a>
-                <div class="hidden md:flex items-center gap-8">
-                    <a href="index.html" class="text-forest-700 font-medium border-b-2 border-forest-500 pb-0.5">Home</a>
-                    <a href="about.html" class="text-forest-800/70 hover:text-forest-700 transition">About</a>
-                    <a href="amenities.html" class="text-forest-800/70 hover:text-forest-700 transition">Amenities & Booking</a>
-                    <a href="contact.html" class="text-forest-800/70 hover:text-forest-700 transition">Contact Us</a>
-                    <a href="amenities.html#booking" class="bg-forest-600 hover:bg-forest-700 text-white px-5 py-2.5 rounded-lg font-medium transition">Book Now</a>
+    <nav id="nav" class="fixed top-0 w-full z-50 transition-all duration-500 bg-transparent">
+        <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+            <div class="flex items-center justify-between h-20 lg:h-24">
+                <a href="index.html" class="font-display text-2xl lg:text-3xl font-semibold text-white transition-colors duration-300" id="logo">Meiser Farms</a>
+                <div class="hidden lg:flex items-center gap-10">
+                    <a href="index.html" class="nav-link text-white/90 hover:text-white text-[15px] font-medium tracking-wide transition-colors duration-300">Home</a>
+                    <a href="about.html" class="nav-link text-white/70 hover:text-white text-[15px] tracking-wide transition-colors duration-300">About</a>
+                    <a href="amenities.html" class="nav-link text-white/70 hover:text-white text-[15px] tracking-wide transition-colors duration-300">Amenities</a>
+                    <a href="contact.html" class="nav-link text-white/70 hover:text-white text-[15px] tracking-wide transition-colors duration-300">Contact</a>
+                    <a href="amenities.html#rates" class="bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white border border-white/20 px-6 py-2.5 rounded-full text-[15px] font-medium tracking-wide transition-all duration-300">Book Your Stay</a>
                 </div>
-                <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="md:hidden text-forest-700">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="lg:hidden text-white" id="menu-btn">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/></svg>
                 </button>
             </div>
         </div>
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-forest-100">
-            <div class="px-4 py-3 space-y-2">
-                <a href="index.html" class="block py-2 text-forest-700 font-medium">Home</a>
-                <a href="about.html" class="block py-2 text-forest-800/70">About</a>
-                <a href="amenities.html" class="block py-2 text-forest-800/70">Amenities & Booking</a>
-                <a href="contact.html" class="block py-2 text-forest-800/70">Contact Us</a>
-                <a href="amenities.html#booking" class="block py-2 text-forest-600 font-medium">Book Now</a>
+        <div id="mobile-menu" class="hidden lg:hidden bg-stone-50/95 backdrop-blur-xl border-t border-stone-200">
+            <div class="px-6 py-6 space-y-4">
+                <a href="index.html" class="block text-sage-900 font-medium">Home</a>
+                <a href="about.html" class="block text-sage-700">About</a>
+                <a href="amenities.html" class="block text-sage-700">Amenities</a>
+                <a href="contact.html" class="block text-sage-700">Contact</a>
+                <a href="amenities.html#rates" class="inline-block bg-sage-800 text-white px-6 py-2.5 rounded-full text-sm font-medium mt-2">Book Your Stay</a>
             </div>
         </div>
     </nav>
 
     <!-- Hero -->
-    <section class="hero-bg min-h-screen flex items-center justify-center text-center text-white px-4">
-        <div class="max-w-3xl">
-            <p class="text-cabin-200 tracking-[0.3em] uppercase text-sm mb-4 font-medium">Welcome to</p>
-            <h1 class="font-display text-5xl md:text-7xl font-bold mb-6 leading-tight">Meiser Farms</h1>
-            <p class="text-lg md:text-xl text-white/90 mb-4 font-light">Unforgettable Moments Await</p>
-            <p class="text-white/75 max-w-xl mx-auto mb-10 leading-relaxed">The 110-acre Meiser Farm is more than a place to stay; it's a place to experience, to explore, and to create memories that last a lifetime.</p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="amenities.html#booking" class="bg-cabin-500 hover:bg-cabin-600 text-white px-8 py-3.5 rounded-lg font-medium transition text-lg">Book Your Stay</a>
-                <a href="about.html" class="border-2 border-white/50 hover:border-white hover:bg-white/10 text-white px-8 py-3.5 rounded-lg font-medium transition text-lg">Learn More</a>
+    <section class="hero-section relative min-h-screen flex items-end pb-20 lg:pb-28">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/30"></div>
+        <div class="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12 w-full">
+            <div class="max-w-3xl">
+                <p class="text-warm-300 tracking-[0.25em] uppercase text-xs lg:text-sm font-medium mb-5 reveal">Owenton, Kentucky</p>
+                <h1 class="font-display text-5xl sm:text-6xl lg:text-8xl font-semibold text-white leading-[0.95] mb-6 reveal reveal-delay-1">Meiser<br>Farms</h1>
+                <p class="text-white/70 text-lg lg:text-xl max-w-lg leading-relaxed mb-10 reveal reveal-delay-2">110 acres of Kentucky countryside. A cabin built by family hands. Memories that last a lifetime.</p>
+                <div class="flex flex-wrap gap-4 reveal reveal-delay-3">
+                    <a href="amenities.html#rates" class="bg-white text-sage-900 px-8 py-3.5 rounded-full font-medium text-[15px] hover:bg-warm-100 transition-colors duration-300">Check Availability</a>
+                    <a href="about.html" class="text-white border border-white/30 px-8 py-3.5 rounded-full text-[15px] hover:bg-white/10 transition-all duration-300">Our Story</a>
+                </div>
+            </div>
+        </div>
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 hidden lg:block">
+            <div class="w-[1px] h-16 bg-gradient-to-b from-transparent to-white/50 animate-pulse"></div>
+        </div>
+    </section>
+
+    <!-- Intro -->
+    <section class="py-24 lg:py-36 bg-stone-50">
+        <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+            <div class="max-w-3xl mx-auto text-center">
+                <div class="h-[1px] bg-sage-300 line-grow mx-auto mb-10"></div>
+                <h2 class="font-display text-3xl lg:text-5xl text-sage-900 leading-snug mb-6 reveal">
+                    More than a place to stay &mdash;<br><em class="text-warm-600">a place to experience</em>
+                </h2>
+                <p class="text-stone-500 text-lg lg:text-xl leading-relaxed reveal reveal-delay-1">The Meiser Farm is 110 acres of rolling Kentucky hills, winding trails, and wide-open skies. Our family-built cabin sits a quarter mile down a gravel road, where the only sounds are birdsong and crackling fire.</p>
             </div>
         </div>
     </section>
 
-    <!-- Pricing Promise -->
-    <section class="py-20 md:py-28 bg-white">
-        <div class="max-w-4xl mx-auto px-4 text-center fade-in">
-            <div class="inline-flex items-center gap-2 bg-forest-50 text-forest-700 px-4 py-1.5 rounded-full text-sm font-medium mb-6">
-                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                No Hidden Fees
-            </div>
-            <h2 class="font-display text-3xl md:text-5xl font-bold text-forest-900 mb-6">Our Pricing Promise</h2>
-            <p class="text-lg text-forest-800/70 max-w-2xl mx-auto mb-8 leading-relaxed">We know how frustrating hidden fees can be, which is why our pricing is as transparent as it gets. All prices include cleaning fees. What you see is what you pay, period.</p>
-            <a href="amenities.html" class="inline-flex items-center gap-2 bg-forest-600 hover:bg-forest-700 text-white px-7 py-3 rounded-lg font-medium transition">
-                See Rates
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            </a>
-        </div>
-    </section>
-
-    <!-- What You Get -->
-    <section class="py-20 md:py-28 bg-cream">
-        <div class="max-w-7xl mx-auto px-4">
-            <div class="text-center mb-16 fade-in">
-                <h2 class="font-display text-3xl md:text-5xl font-bold text-forest-900 mb-4">What You Get</h2>
-                <p class="text-forest-800/60 text-lg">Everything you need for the perfect countryside retreat</p>
-            </div>
-            <div class="grid md:grid-cols-3 gap-8">
-                <!-- Sleeps Up to 8 -->
-                <div class="feature-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 fade-in">
-                    <div class="h-56 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=600&q=80')"></div>
-                    <div class="p-6">
-                        <h3 class="font-display text-xl font-bold text-forest-800 mb-3">Sleeps Up to 8</h3>
-                        <p class="text-forest-800/70 leading-relaxed">Our cabin's two bedrooms are designed to accommodate various group dynamics, from families to party-goers.</p>
+    <!-- What You Get — Bento Grid -->
+    <section class="pb-24 lg:pb-36 bg-stone-50">
+        <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+            <div class="grid lg:grid-cols-3 gap-4 lg:gap-5">
+                <!-- Large feature image -->
+                <div class="lg:col-span-2 lg:row-span-2 relative rounded-2xl img-zoom cursor-pointer gallery-img reveal" data-full="https://images.squarespace-cdn.com/content/v1/65287bbe89a423083bec538c/5fff5854-0118-4fb9-a4fd-644c88ced59b/IMG_1034+2.jpeg">
+                    <img src="https://images.squarespace-cdn.com/content/v1/65287bbe89a423083bec538c/5fff5854-0118-4fb9-a4fd-644c88ced59b/IMG_1034+2.jpeg" alt="Open living area" class="w-full h-[400px] lg:h-full object-cover rounded-2xl">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent rounded-2xl"></div>
+                    <div class="absolute bottom-0 left-0 p-8">
+                        <p class="text-warm-300 text-xs tracking-[0.2em] uppercase mb-2">Open Living</p>
+                        <h3 class="font-display text-2xl lg:text-3xl text-white font-semibold">Spacious gathering<br>for up to 12</h3>
                     </div>
                 </div>
-                <!-- Open Living -->
-                <div class="feature-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 fade-in">
-                    <div class="h-56 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80')"></div>
-                    <div class="p-6">
-                        <h3 class="font-display text-xl font-bold text-forest-800 mb-3">Open Living</h3>
-                        <p class="text-forest-800/70 leading-relaxed">We offer a spacious living area and a large kitchen table that seats 12 for communal dining and storytelling.</p>
+                <!-- Bedroom -->
+                <div class="relative rounded-2xl img-zoom cursor-pointer gallery-img reveal reveal-delay-1" data-full="https://images.squarespace-cdn.com/content/v1/65287bbe89a423083bec538c/8364d9e5-eb64-43bb-8585-c2e89472de2b/IMG_3536.jpg">
+                    <img src="https://images.squarespace-cdn.com/content/v1/65287bbe89a423083bec538c/8364d9e5-eb64-43bb-8585-c2e89472de2b/IMG_3536.jpg" alt="Bedroom" class="w-full h-64 lg:h-full object-cover rounded-2xl">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent rounded-2xl"></div>
+                    <div class="absolute bottom-0 left-0 p-6">
+                        <p class="text-warm-300 text-xs tracking-[0.2em] uppercase mb-1">Sleeps 8</p>
+                        <h3 class="font-display text-xl text-white font-semibold">Cozy bedrooms</h3>
                     </div>
                 </div>
-                <!-- Outdoor Space -->
-                <div class="feature-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 fade-in">
-                    <div class="h-56 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80')"></div>
-                    <div class="p-6">
-                        <h3 class="font-display text-xl font-bold text-forest-800 mb-3">Outdoor Space</h3>
-                        <p class="text-forest-800/70 leading-relaxed">The large porch is your open-air living room, ideal for anything from morning coffee to late-night conversations.</p>
+                <!-- Outdoor -->
+                <div class="relative rounded-2xl img-zoom cursor-pointer gallery-img reveal reveal-delay-2" data-full="https://images.squarespace-cdn.com/content/v1/65287bbe89a423083bec538c/b0fb46bd-8e10-4b2c-9b09-c92580f2768b/IMG_1021.jpg">
+                    <img src="https://images.squarespace-cdn.com/content/v1/65287bbe89a423083bec538c/b0fb46bd-8e10-4b2c-9b09-c92580f2768b/IMG_1021.jpg" alt="Kitchen and dining" class="w-full h-64 lg:h-full object-cover rounded-2xl">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent rounded-2xl"></div>
+                    <div class="absolute bottom-0 left-0 p-6">
+                        <p class="text-warm-300 text-xs tracking-[0.2em] uppercase mb-1">Full Kitchen</p>
+                        <h3 class="font-display text-xl text-white font-semibold">Dine together</h3>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Quick Stats -->
-    <section class="py-16 bg-forest-800 text-white">
-        <div class="max-w-5xl mx-auto px-4">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-                <div class="fade-in">
-                    <div class="font-display text-4xl md:text-5xl font-bold text-cabin-300 mb-2">110</div>
-                    <div class="text-white/70 text-sm uppercase tracking-wider">Acres</div>
+    <!-- Pricing Promise — Full bleed -->
+    <section class="relative py-28 lg:py-40 bg-sage-900 overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: url('https://images.squarespace-cdn.com/content/v1/65287bbe89a423083bec538c/1697468136876-OBZHWMAGS8T2O6H5N39Y/image-asset.jpeg'); background-size: cover; background-position: center;"></div>
+        <div class="relative max-w-[1400px] mx-auto px-6 lg:px-12">
+            <div class="max-w-2xl mx-auto text-center reveal">
+                <p class="text-warm-400 tracking-[0.25em] uppercase text-xs font-semibold mb-6">Our Promise</p>
+                <h2 class="font-display text-4xl lg:text-6xl text-white leading-tight mb-8">No hidden fees.<br><em class="text-warm-300">Ever.</em></h2>
+                <p class="text-sage-300 text-lg leading-relaxed mb-10">All prices include cleaning fees. What you see is what you pay, period. We believe in earning your trust before you even arrive.</p>
+                <div class="flex flex-wrap gap-8 justify-center text-center">
+                    <div>
+                        <div class="font-display text-4xl lg:text-5xl font-semibold text-white mb-1">$250</div>
+                        <div class="text-sage-400 text-sm tracking-wider uppercase">Per Night</div>
+                    </div>
+                    <div class="w-[1px] bg-sage-700 hidden sm:block"></div>
+                    <div>
+                        <div class="font-display text-4xl lg:text-5xl font-semibold text-warm-300 mb-1">$400</div>
+                        <div class="text-sage-400 text-sm tracking-wider uppercase">Weekend</div>
+                    </div>
+                    <div class="w-[1px] bg-sage-700 hidden sm:block"></div>
+                    <div>
+                        <div class="font-display text-4xl lg:text-5xl font-semibold text-white mb-1">$1,200</div>
+                        <div class="text-sage-400 text-sm tracking-wider uppercase">Full Week</div>
+                    </div>
                 </div>
-                <div class="fade-in">
-                    <div class="font-display text-4xl md:text-5xl font-bold text-cabin-300 mb-2">8</div>
-                    <div class="text-white/70 text-sm uppercase tracking-wider">Guests</div>
+                <a href="amenities.html#rates" class="inline-flex items-center gap-2 bg-warm-500 hover:bg-warm-600 text-white px-8 py-3.5 rounded-full font-medium text-[15px] transition-colors duration-300 mt-12">
+                    See Full Details
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Property Stats — Horizontal scroll on mobile -->
+    <section class="py-20 lg:py-28 bg-stone-50">
+        <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+                <div class="text-center reveal">
+                    <div class="font-display text-5xl lg:text-7xl font-semibold text-sage-800 mb-2">110</div>
+                    <div class="text-stone-400 text-sm tracking-[0.15em] uppercase">Acres of Land</div>
                 </div>
-                <div class="fade-in">
-                    <div class="font-display text-4xl md:text-5xl font-bold text-cabin-300 mb-2">2</div>
-                    <div class="text-white/70 text-sm uppercase tracking-wider">Bedrooms</div>
+                <div class="text-center reveal reveal-delay-1">
+                    <div class="font-display text-5xl lg:text-7xl font-semibold text-sage-800 mb-2">8</div>
+                    <div class="text-stone-400 text-sm tracking-[0.15em] uppercase">Guest Capacity</div>
                 </div>
-                <div class="fade-in">
-                    <div class="font-display text-4xl md:text-5xl font-bold text-cabin-300 mb-2">45</div>
-                    <div class="text-white/70 text-sm uppercase tracking-wider">Min to Lexington</div>
+                <div class="text-center reveal reveal-delay-2">
+                    <div class="font-display text-5xl lg:text-7xl font-semibold text-sage-800 mb-2">288</div>
+                    <div class="text-stone-400 text-sm tracking-[0.15em] uppercase">Sq Ft Porch</div>
+                </div>
+                <div class="text-center reveal reveal-delay-3">
+                    <div class="font-display text-5xl lg:text-7xl font-semibold text-sage-800 mb-2">45</div>
+                    <div class="text-stone-400 text-sm tracking-[0.15em] uppercase">Min to Lexington</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- CTA -->
-    <section class="py-20 md:py-28 bg-white">
-        <div class="max-w-3xl mx-auto px-4 text-center fade-in">
-            <h2 class="font-display text-3xl md:text-4xl font-bold text-forest-900 mb-6">Ready for Your Kentucky Escape?</h2>
-            <p class="text-forest-800/70 text-lg mb-8">Book your stay at Meiser Farms and discover 110 acres of adventure, relaxation, and unforgettable memories.</p>
-            <a href="amenities.html#booking" class="inline-flex items-center gap-2 bg-cabin-500 hover:bg-cabin-600 text-white px-8 py-3.5 rounded-lg font-medium transition text-lg">
-                Check Availability
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-            </a>
+    <!-- Gallery Strip -->
+    <section class="pb-24 lg:pb-36 bg-stone-50">
+        <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+            <div class="flex items-end justify-between mb-10 reveal">
+                <div>
+                    <p class="text-warm-600 tracking-[0.25em] uppercase text-xs font-semibold mb-3">Gallery</p>
+                    <h2 class="font-display text-3xl lg:text-4xl text-sage-900">See the property</h2>
+                </div>
+                <a href="about.html" class="hidden sm:inline-flex items-center gap-2 text-sage-600 hover:text-sage-800 text-sm font-medium transition-colors">
+                    View all
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </a>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4">
+                <div class="img-zoom rounded-xl cursor-pointer gallery-img reveal" data-full="https://images.squarespace-cdn.com/content/v1/65287bbe89a423083bec538c/2d4b80a0-348f-4800-b521-412b40b453e7/IMG_1037.JPG">
+                    <img src="https://images.squarespace-cdn.com/content/v1/65287bbe89a423083bec538c/2d4b80a0-348f-4800-b521-412b40b453e7/IMG_1037.JPG" alt="Farm exterior" class="w-full h-48 lg:h-64 object-cover rounded-xl">
+                </div>
+                <div class="img-zoom rounded-xl cursor-pointer gallery-img reveal reveal-delay-1" data-full="https://images.squarespace-cdn.com/content/v1/65287bbe89a423083bec538c/b95c7f7a-9ccb-4dc0-9d0c-907741923511/IMG_1023+2.jpeg">
+                    <img src="https://images.squarespace-cdn.com/content/v1/65287bbe89a423083bec538c/b95c7f7a-9ccb-4dc0-9d0c-907741923511/IMG_1023+2.jpeg" alt="Interior view" class="w-full h-48 lg:h-64 object-cover rounded-xl">
+                </div>
+                <div class="img-zoom rounded-xl cursor-pointer gallery-img reveal reveal-delay-2" data-full="https://images.squarespace-cdn.com/content/v1/65287bbe89a423083bec538c/961c67ca-2e87-4ec8-a94c-e2152fcd713d/IMG_0962.jpeg">
+                    <img src="https://images.squarespace-cdn.com/content/v1/65287bbe89a423083bec538c/961c67ca-2e87-4ec8-a94c-e2152fcd713d/IMG_0962.jpeg" alt="Kentucky experience" class="w-full h-48 lg:h-64 object-cover rounded-xl">
+                </div>
+                <div class="img-zoom rounded-xl cursor-pointer gallery-img reveal reveal-delay-3" data-full="https://images.squarespace-cdn.com/content/v1/65287bbe89a423083bec538c/086b172e-5981-4498-9b0b-b17a490330b5/IMG_1019+2.jpeg">
+                    <img src="https://images.squarespace-cdn.com/content/v1/65287bbe89a423083bec538c/086b172e-5981-4498-9b0b-b17a490330b5/IMG_1019+2.jpeg" alt="Interior detail" class="w-full h-48 lg:h-64 object-cover rounded-xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pet Friendly + CTA Split -->
+    <section class="bg-warm-50">
+        <div class="max-w-[1400px] mx-auto">
+            <div class="grid lg:grid-cols-2">
+                <div class="p-12 lg:p-20 flex flex-col justify-center reveal">
+                    <p class="text-warm-600 tracking-[0.25em] uppercase text-xs font-semibold mb-4">Pet Friendly</p>
+                    <h2 class="font-display text-3xl lg:text-5xl text-sage-900 leading-snug mb-6">Bring the<br><em>whole family</em></h2>
+                    <p class="text-stone-500 text-lg leading-relaxed mb-4">Dogs absolutely love it here. With 110 acres to explore off-leash, your furry friends will have the time of their lives.</p>
+                    <p class="text-stone-500 leading-relaxed">We provide dog bowls and a large crate for your convenience. No extra pet fees &mdash; they're family too.</p>
+                </div>
+                <div class="img-zoom cursor-pointer gallery-img" data-full="https://images.squarespace-cdn.com/content/v1/65287bbe89a423083bec538c/5956159f-5030-4e51-aef5-005ab1ad727f/IMG_3555.jpeg">
+                    <img src="https://images.squarespace-cdn.com/content/v1/65287bbe89a423083bec538c/5956159f-5030-4e51-aef5-005ab1ad727f/IMG_3555.jpeg" alt="Pet friendly property" class="w-full h-80 lg:h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="py-28 lg:py-40 bg-stone-50 text-center">
+        <div class="max-w-[1400px] mx-auto px-6 lg:px-12 reveal">
+            <p class="text-warm-600 tracking-[0.25em] uppercase text-xs font-semibold mb-6">Your Escape Awaits</p>
+            <h2 class="font-display text-4xl lg:text-6xl text-sage-900 leading-tight mb-6">Ready to make<br><em>memories?</em></h2>
+            <p class="text-stone-500 text-lg max-w-lg mx-auto mb-10 leading-relaxed">Book your stay at Meiser Farms and discover what 110 acres of adventure, relaxation, and Kentucky hospitality feels like.</p>
+            <div class="flex flex-wrap gap-4 justify-center">
+                <a href="amenities.html#rates" class="bg-sage-800 hover:bg-sage-900 text-white px-10 py-4 rounded-full font-medium text-[15px] transition-colors duration-300">View Rates & Book</a>
+                <a href="contact.html" class="text-sage-800 border border-sage-300 hover:border-sage-500 px-10 py-4 rounded-full text-[15px] font-medium transition-all duration-300">Get in Touch</a>
+            </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="bg-forest-900 text-white py-16">
-        <div class="max-w-7xl mx-auto px-4">
-            <div class="grid md:grid-cols-3 gap-12 mb-12">
-                <div>
-                    <h3 class="font-display text-2xl font-bold mb-4">Meiser Farms</h3>
-                    <p class="text-white/60 leading-relaxed">A 110-acre Kentucky retreat where rustic charm meets modern comfort. Create memories that last a lifetime.</p>
+    <footer class="bg-sage-950 text-white">
+        <div class="max-w-[1400px] mx-auto px-6 lg:px-12 py-16 lg:py-20">
+            <div class="grid lg:grid-cols-4 gap-12 mb-16">
+                <div class="lg:col-span-2">
+                    <h3 class="font-display text-3xl font-semibold mb-4">Meiser Farms</h3>
+                    <p class="text-sage-400 leading-relaxed max-w-md">A 110-acre Kentucky retreat where rustic charm meets modern comfort. Built by family hands, shared with yours.</p>
                 </div>
                 <div>
-                    <h4 class="font-medium text-cabin-300 uppercase tracking-wider text-sm mb-4">Quick Links</h4>
-                    <div class="space-y-2">
-                        <a href="index.html" class="block text-white/60 hover:text-white transition">Home</a>
-                        <a href="about.html" class="block text-white/60 hover:text-white transition">About</a>
-                        <a href="amenities.html" class="block text-white/60 hover:text-white transition">Amenities & Booking</a>
-                        <a href="contact.html" class="block text-white/60 hover:text-white transition">Contact Us</a>
+                    <h4 class="text-warm-400 text-xs tracking-[0.2em] uppercase font-semibold mb-5">Navigate</h4>
+                    <div class="space-y-3">
+                        <a href="index.html" class="block text-sage-400 hover:text-white transition-colors duration-300 text-[15px]">Home</a>
+                        <a href="about.html" class="block text-sage-400 hover:text-white transition-colors duration-300 text-[15px]">About</a>
+                        <a href="amenities.html" class="block text-sage-400 hover:text-white transition-colors duration-300 text-[15px]">Amenities & Booking</a>
+                        <a href="contact.html" class="block text-sage-400 hover:text-white transition-colors duration-300 text-[15px]">Contact Us</a>
                     </div>
                 </div>
                 <div>
-                    <h4 class="font-medium text-cabin-300 uppercase tracking-wider text-sm mb-4">Contact</h4>
-                    <div class="space-y-2 text-white/60">
+                    <h4 class="text-warm-400 text-xs tracking-[0.2em] uppercase font-semibold mb-5">Contact</h4>
+                    <div class="space-y-3 text-sage-400 text-[15px]">
                         <p>Meiser Drive, Owenton, KY</p>
-                        <p>Owner: Susan Meiser</p>
-                        <p>Manager: Jeremy Meiser</p>
-                        <a href="mailto:DeerhillmanagementLLC@gmail.com" class="block hover:text-white transition">DeerhillmanagementLLC@gmail.com</a>
-                        <a href="tel:5132579276" class="block hover:text-white transition">(513) 257-9276</a>
+                        <a href="mailto:DeerhillmanagementLLC@gmail.com" class="block hover:text-white transition-colors duration-300">DeerhillmanagementLLC@gmail.com</a>
+                        <a href="tel:5132579276" class="block hover:text-white transition-colors duration-300">(513) 257-9276</a>
                     </div>
                 </div>
             </div>
-            <div class="border-t border-white/10 pt-8 text-center text-white/40 text-sm">
-                <p>&copy; 2026 Meiser Farms. All rights reserved.</p>
+            <div class="border-t border-sage-800 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <p class="text-sage-600 text-sm">&copy; 2026 Meiser Farms. All rights reserved.</p>
+                <p class="text-sage-700 text-xs">Owner: Susan Meiser &middot; Manager: Jeremy Meiser</p>
             </div>
         </div>
     </footer>
 
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="this.classList.remove('active')">
+        <button class="absolute top-6 right-6 text-white/80 hover:text-white z-10" onclick="document.getElementById('lightbox').classList.remove('active')">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <img id="lightbox-img" src="" alt="Full size image">
+    </div>
+
+    <!-- Sticky CTA (mobile) -->
+    <div class="sticky-cta fixed bottom-0 left-0 right-0 z-40 lg:hidden bg-stone-50/95 backdrop-blur-xl border-t border-stone-200 p-4" id="sticky-cta">
+        <a href="amenities.html#rates" class="block w-full bg-sage-800 text-white text-center py-3.5 rounded-full font-medium text-[15px]">Book Your Stay &mdash; From $250/night</a>
+    </div>
+
     <script>
-        // Scroll animations
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
+        // Scroll reveal
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal, .line-grow').forEach(el => revealObserver.observe(el));
+
+        // Nav scroll style
+        const nav = document.getElementById('nav');
+        const logo = document.getElementById('logo');
+        const menuBtn = document.getElementById('menu-btn');
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY > 100;
+            nav.classList.toggle('nav-scrolled', scrolled);
+            logo.classList.toggle('text-white', !scrolled);
+            logo.classList.toggle('text-sage-900', scrolled);
+            menuBtn?.classList.toggle('text-white', !scrolled);
+            menuBtn?.classList.toggle('text-sage-900', scrolled);
+            document.querySelectorAll('.nav-link').forEach(l => {
+                l.classList.toggle('text-white/90', !scrolled);
+                l.classList.toggle('text-white/70', !scrolled);
+                l.classList.toggle('text-sage-700', scrolled);
+                l.classList.toggle('hover:text-sage-900', scrolled);
+            });
+            const bookBtn = nav.querySelector('a[href="amenities.html#rates"]');
+            if (bookBtn) {
+                if (scrolled) {
+                    bookBtn.className = 'bg-sage-800 hover:bg-sage-900 text-white px-6 py-2.5 rounded-full text-[15px] font-medium tracking-wide transition-all duration-300';
+                } else {
+                    bookBtn.className = 'bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white border border-white/20 px-6 py-2.5 rounded-full text-[15px] font-medium tracking-wide transition-all duration-300';
+                }
+            }
+            // Sticky CTA
+            const stickyCta = document.getElementById('sticky-cta');
+            if (stickyCta) stickyCta.classList.toggle('show', window.scrollY > 600);
+        });
+
+        // Gallery lightbox
+        document.querySelectorAll('.gallery-img').forEach(img => {
+            img.addEventListener('click', () => {
+                const src = img.dataset.full;
+                if (src) {
+                    document.getElementById('lightbox-img').src = src;
+                    document.getElementById('lightbox').classList.add('active');
                 }
             });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        });
 
-        // Navbar scroll
-        let lastScroll = 0;
-        window.addEventListener('scroll', () => {
-            const navbar = document.getElementById('navbar');
-            const currentScroll = window.pageYOffset;
-            if (currentScroll > 100) {
-                navbar.classList.add('shadow-md');
-            } else {
-                navbar.classList.remove('shadow-md');
-            }
-            lastScroll = currentScroll;
+        // Close lightbox on escape
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('active');
         });
     </script>
 </body>
